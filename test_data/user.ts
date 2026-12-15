@@ -3,9 +3,9 @@ export const regularUser = {
     // password: 'welcome01',
     // name: 'Jane Doe',
 
-    email: 'dariia.lytvynenko+6@gmail.com', 
-    password: 'TestPlaywrigh123!?!?',
-    name: 'dar lyt',
+    email: process.env.USER_EMAIL!,
+    password: process.env.USER_PASSWORD!,
+    name: process.env.USER_NAME!,
 
     userCountry: 'Ukraine',
     userPostalCode: '01001',
