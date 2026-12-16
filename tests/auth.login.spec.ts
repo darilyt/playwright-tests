@@ -8,7 +8,7 @@ import { authFile } from '../config/auth';
 
 
 
-test('Verify login as a user with valid credentials', async ({ page }) => {
+test('Verify login as a user with valid credentials', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
   const { email, password } = regularUser;
   const basePage = new BasePage(page);

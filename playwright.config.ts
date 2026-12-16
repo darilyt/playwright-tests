@@ -73,6 +73,25 @@ export default defineConfig({
       dependencies: ['auth'],
     },
 
+    {
+      name: 'smoke',
+      grep: /@smoke/,
+      testIgnore: /loginViaAPI\.spec\.ts/,
+      use: {
+        storageState: authFile,
+        ...devices['Desktop Chrome'] },
+      dependencies: ['auth'],
+    },
+    {
+      name: 'regression',
+      grep: /@regression/,
+      testIgnore: /loginViaAPI\.spec\.ts/,
+      use: {
+        storageState: authFile,
+        ...devices['Desktop Chrome'] },
+      dependencies: ['auth'],
+    },
+
     // {
     //   name: 'firefox',
     //   use: { ...devices['Desktop Firefox'] },

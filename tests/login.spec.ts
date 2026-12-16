@@ -4,7 +4,7 @@ import test, { expect } from "@playwright/test";
 import { regularUser } from "../test_data/user";
 
 
-test('Verify login as a user with valid credentials', async ({ page }) => {
+test('Verify login as a user with valid credentials', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
   const { email, password, name } = regularUser;
 
   await test.step('Open login page', async () => {

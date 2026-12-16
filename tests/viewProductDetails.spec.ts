@@ -7,7 +7,7 @@ test.use({ storageState: authFile });
 
 
 
-test(`Verify user can view product details: name, price, ATC, Favorites`, async ({ allPages }) => {
+test(`Verify user can view product details: name, price, ATC, Favorites`, { tag: ['@smoke', '@regression'] }, async ({ allPages }) => {
     await allPages.homePage.openHomePage();
     const productToVerify = 'Combination Pliers';
 

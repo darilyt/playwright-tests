@@ -4,7 +4,7 @@ import { test } from "../fixtures";
 import { regularUser } from "../test_data/user";
 import { generateExpirationDate } from '../utils/dateUtils';
 
-test(`Verify user can purchase 1st product from base page`, async ({ loggedInPage }) => {
+test(`Verify user can purchase 1st product from base page`, { tag: '@regression' }, async ({ loggedInPage }) => {
     await loggedInPage.homePage.openHomePage();
     const headerFragment = loggedInPage.homePage.header;
     const { name, userCountry, userPostalCode, userHouseNumber, cardNumber, cardCVV, cardHolder } = regularUser;
