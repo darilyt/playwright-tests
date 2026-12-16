@@ -13,13 +13,10 @@ test('Verify login as a user with valid credentials', async ({ page }) => {
   });
 
   await test.step('Fill in email', async () => {
-    // Fill in credentials:
-    // Email: customer@practicesoftwaretesting.com
     await page.getByTestId('email').fill(email);
   });
 
   await test.step('Fill in password', async () => {
-    // Password: welcome01
     await page.getByTestId('password').fill(password);
   });
 
