@@ -4,9 +4,8 @@ import { test } from '@playwright/test';
 import { regularUser } from '../test_data/user';
 import { LoginPage } from '../pageObjects/login.page';
 import { BasePage } from '../pageObjects/base.page';
-import { authFile } from '../config/auth';
 
-
+test.use({ storageState: { cookies: [], origins: [] } });
 
 test('Verify login as a user with valid credentials', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
@@ -27,8 +26,6 @@ test('Verify login as a user with valid credentials', { tag: ['@smoke', '@regres
     // Verify URL is https://practicesoftwaretesting.com/account.
     await basePage.verifyURLContains(/\/account/);
   });
-
-  await page.context().storageState({ path: authFile });
 
 });
 

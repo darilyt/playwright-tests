@@ -3,6 +3,7 @@
 import test, { expect } from "@playwright/test";
 import { regularUser } from "../test_data/user";
 
+test.use({ storageState: { cookies: [], origins: [] } });
 
 test('Verify login as a user with valid credentials', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
   const { email, password, name } = regularUser;
