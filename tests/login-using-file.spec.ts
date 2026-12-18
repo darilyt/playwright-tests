@@ -10,7 +10,7 @@ test.use({ storageState: authFile });
 
 
 
-test('Verify login as a user with valid credentials,', async ({ page }) => {
+test('Verify login as a user with valid credentials', { tag: '@regression' }, async ({ page }) => {
   const { name } = regularUser;
   const accountPage = new AccountPage(page);
   const homePage = new HomePage(page);

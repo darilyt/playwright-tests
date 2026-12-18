@@ -8,9 +8,8 @@ const sortingOption = [
 ];
 
 
-
 sortingOption.forEach(({ option, direction }) => {
-  test(`Verify user can perform sorting by price ${direction}`, async ({ allPages }) => {
+  test(`Verify user can perform sorting by price ${direction}`, { tag: '@regression' }, async ({ allPages }) => {
     // Open homepage: https://practicesoftwaretesting.com.
     // Select Price (High - Low) / Price (Low - High) in the sort dropdown.
     //Assert: 1. Verify all the displayed products are sorted by prices ascending or descending.

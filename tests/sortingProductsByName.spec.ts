@@ -12,7 +12,7 @@ const sortingOption = [
 
 sortingOption.forEach(({ option, direction }) => {
 
-  test(`Verify user can perform sorting by name ${direction}`, async ({ allPages }) => {
+  test(`Verify user can perform sorting by name ${direction}`, { tag: '@regression' }, async ({ allPages }) => {
     // Open homepage: https://practicesoftwaretesting.com.
     // Select Name (A - Z) / Name (Z - A) in the sort dropdown.
     // Assert: 1. Verify all the displayed products are sorted by names ascending or descending.

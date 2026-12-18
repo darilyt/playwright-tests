@@ -10,8 +10,7 @@ import { authFile } from '../config/auth';
 test.use({ storageState: authFile });
 
 
-
-test('Verify user can add product to cart', async ({ page }) => {
+test('Verify user can add product to cart', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
   const homePage = new HomePage(page);
   const pdpPage = new PDPPage(page);
   const basePage = new BasePage(page);

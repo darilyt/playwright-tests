@@ -8,7 +8,7 @@ test.use({ storageState: authFile });
 
 
 
-test(`Verify user can filter products by Sander`, async ({ allPages }) => {
+test(`Verify user can filter products by Sander`, { tag: '@regression' }, async ({ allPages }) => {
   await allPages.homePage.openHomePage();
 
   await test.step('Select Sander in the category list', async () => {

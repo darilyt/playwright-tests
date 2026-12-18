@@ -3,8 +3,9 @@
 import test, { expect } from "@playwright/test";
 import { regularUser } from "../test_data/user";
 
+test.use({ storageState: { cookies: [], origins: [] } });
 
-test('Verify login as a user with valid credentials', async ({ page }) => {
+test('Verify login as a user with valid credentials', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
   const { email, password, name } = regularUser;
 
   await test.step('Open login page', async () => {
@@ -13,13 +14,10 @@ test('Verify login as a user with valid credentials', async ({ page }) => {
   });
 
   await test.step('Fill in email', async () => {
-    // Fill in credentials:
-    // Email: customer@practicesoftwaretesting.com
     await page.getByTestId('email').fill(email);
   });
 
   await test.step('Fill in password', async () => {
-    // Password: welcome01
     await page.getByTestId('password').fill(password);
   });
 
